@@ -10,11 +10,11 @@ function render(){
  show(false)
  for(const id of ['printable-boards','answer-boards'])get(id).replaceChildren()
  for(let n=1;n<=3;n++){
-  const game=ClassicEngine.generate(count,`${code}-${select.value}-${n}`)
+  const game=ClassicEngine.rated(count,`${code}-${select.value}-${n}`)
   for(const answer of [false,true]){
    const card=document.createElement('section');card.className='print-card'
    const h=document.createElement('h2');h.textContent=`${option.textContent} · ${answer?'Answer':'Puzzle'} ${n}`
-   const meta=document.createElement('p');meta.textContent=`${code} · ${count} clues`
+   const meta=document.createElement('p');meta.textContent=`${code} · ${count} clues · ${ClassicEngine.techniques[game.rating.rank]}`
    const board=document.createElement('div');board.className='paper-grid'
    for(const digit of answer?game.solution:game.puzzle){const cell=document.createElement('span');cell.textContent=digit||'';board.append(cell)}
    card.append(h,meta,board);get(answer?'answer-boards':'printable-boards').append(card)

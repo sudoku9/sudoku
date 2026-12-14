@@ -32,7 +32,7 @@ root.innerHTML=`<div class="status">
   <div class="stat">${symbol('time')}<span>${t.time}</span><strong id="time"></strong></div></div>
   <div class="board" role="group" aria-label="Sudoku 9×9">${'<button class="cell" tabindex="-1"></button>'.repeat(81)}</div>
   <div class="side"><div class="classic-modes"><button data-mode="daily">${daily}</button><button data-mode="practice">${practice}</button></div>
-  <div class="classic-info"><span id="classic-date"></span><span id="classic-record"></span><span id="classic-save"></span></div><div class="progress"><span>Sudoku 9×9</span><output id="filled"></output><progress max="81"></progress></div>
+  <div class="classic-info"><span id="classic-date"></span><span id="classic-record"></span><span id="classic-save"></span><span id="logic-rating"></span></div><div class="progress"><span>Sudoku 9×9</span><output id="filled"></output><progress max="81"></progress></div>
   ${root.dataset.route==='arrow'?'<output id="arrow-readout" aria-live="polite"></output>':''}<div class="pad">${digits.map(n=>`<button data-number="${n}">${n}</button>`).join('')}</div>
   <div class="tools">${['undo','erase','notes','hint'].map(button).join('')}</div>${button('newGame')}</div>
   <dialog aria-labelledby="won"><h2 id="won">${t.congratulations}</h2><p></p><button class="newGame">${t.playAgain}</button><a class="results-link" href="/statistics/" lang="en">View statistics</a></dialog>`
@@ -48,7 +48,8 @@ const box=i=>Math.floor(row(i)/3)*3+Math.floor(col(i)/3)
 const isArrow=root.dataset.route==='arrow',engine=isArrow?ArrowEngine:ClassicEngine
 let arrows
 const prefix=isArrow?'99arrow.v1.':'99classic.v1.',memory=new Map(),day=()=>Math.floor(Date.now()/86400000)
-let level,mode,date,seed,elapsed,canSave=true
+let level,mode,date,seed,elapsed,logic,canSave=true
+const logicNames={en:ClassicEngine.techniques,zh:['唯一候选数','隐性唯一候选数','显性数对','区块排除法','隐性数对','X 翼法'],de:['Einzelkandidat','Versteckter Einzelkandidat','Offenes Paar','Zeigendes Paar','Verstecktes Paar','X-Wing'],fr:['Candidat unique','Unique caché','Paire nue','Paire pointante','Paire cachée','X-Wing'],it:['Singolo nudo','Singolo nascosto','Coppia nuda','Coppia puntata','Coppia nascosta','X-Wing'],tr:['Tek aday','Gizli tek','Açık çift','İşaretleyen çift','Gizli çift','X-Wing'],ko:['유일 후보','숨은 싱글','드러난 쌍','포인팅 페어','숨은 쌍','X-Wing']}
 function read(key){
   if(!canSave)return memory.get(key)
   try{return JSON.parse(localStorage.getItem(prefix+key))}catch{return memory.get(key)}
@@ -75,7 +76,7 @@ function tick(){
 }
 function save(){
   tick()
-  write(mode+'.'+level,{seed,elapsed,mistakes,values,notes,notesMode,selected,history:history.slice(-100)})
+  write(mode+'.'+level,{seed,logic,elapsed,mistakes,values,notes,notesMode,selected,history:history.slice(-100)})
   get('#classic-save').textContent=canSave?saved:offline
 }
 const number=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max
@@ -84,7 +85,12 @@ function load(nextLevel,nextMode,fresh=false){
   level=nextLevel;mode=nextMode;date=day();difficulty.value=level
   let data=fresh?null:read(mode+'.'+level)
   seed=mode==='daily'?`daily-${date}-${level}`:typeof data?.seed==='string'?data.seed:`practice-${level}-${Date.now()}-${Math.random()}`
-  const game=engine.generate(clues[level],seed)
+  logic=!isArrow&&(data?.seed!==seed||data.logic===true)
+  const game=logic?engine.rated(clues[level],seed):engine.generate(clues[level],seed)
+  if(!isArrow){
+    const rating=game.rating||engine.rate(game.puzzle)
+    get('#logic-rating').textContent=rating.complete?`${rating.rank+1}/6 · ${logicNames[lang][rating.rank]}`:'— / 6'
+  }
   if(isArrow){arrows=game.arrows;engine.draw(get('.board'),arrows)}
   initial=game.puzzle;solution=game.solution
   const valid=(a,max)=>Array.isArray(a)&&a.length===81&&a.every(n=>number(n,max))
@@ -106,7 +112,7 @@ function newGame(){
 function practiceComplete(){
   const p=read('practice.'+level)
   if(!p||typeof p.seed!=='string'||!Array.isArray(p.values)||p.values.length!==81||!p.values.every(Boolean))return false
-  const answer=engine.generate(clues[level],p.seed).solution
+  const answer=(!isArrow&&p.logic===true?engine.rated:engine.generate)(clues[level],p.seed).solution
   return answer.every((v,i)=>p.values[i]===v)
 }
 function rollover(){
