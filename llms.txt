@@ -1,0 +1,31 @@
+# 99 Sudoku
+
+> Free browser-based 9×9 Sudoku with six levels. Each row, column and 3×3 box must contain 1 through 9 exactly once.
+
+Difficulty reflects clue count. The generator does not verify uniqueness. Hints and mistakes use the original completed grid.
+
+## Learn and play
+
+- [Rules and worked examples](https://www.99sudoku.com/how-to-play-sudoku/)
+- [Easy Sudoku](https://www.99sudoku.com/sudoku/easy/): 41 starting clues. Find a missing digit.
+- [Medium Sudoku](https://www.99sudoku.com/sudoku/medium/): 31 starting clues. Spot a hidden single.
+- [Hard Sudoku](https://www.99sudoku.com/sudoku/hard/): 26 starting clues. Use a naked pair.
+- [Expert Sudoku](https://www.99sudoku.com/sudoku/expert/): 21 starting clues. Follow a pointing pair.
+- [Master Sudoku](https://www.99sudoku.com/sudoku/master/): 16 starting clues. Look for a hidden pair.
+- [Extreme Sudoku](https://www.99sudoku.com/sudoku/extreme/): 11 starting clues. Trace an X-Wing.
+
+## Languages
+
+- [English](https://www.99sudoku.com/)
+- [中文](https://www.99sudoku.com/zh/)
+- [Deutsch](https://www.99sudoku.com/de/)
+- [Italiano](https://www.99sudoku.com/it/)
+- [Français](https://www.99sudoku.com/fr/)
+- [Türkçe](https://www.99sudoku.com/tr/)
+- [한국어](https://www.99sudoku.com/ko/)
+
+## Site information
+
+- [Contact](https://www.99sudoku.com/contact/)
+- [Privacy](https://www.99sudoku.com/privacy/)
+- [Terms](https://www.99sudoku.com/terms/)

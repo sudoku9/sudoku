@@ -1,44 +1,18 @@
 {
-  "name": "99 Sudoku - Free Online Sudoku Games",
+  "name": "99 Sudoku – Classic 9×9 Puzzles",
   "short_name": "99 Sudoku",
-  "description": "Play free online sudoku puzzles with multiple difficulty levels. Eye-friendly green design for extended gaming sessions.",
+  "description": "Play free 9×9 Sudoku at six difficulty levels with notes, hints and undo.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f0f8f0",
-  "theme_color": "#2d5a27",
-  "orientation": "portrait-primary",
+  "background_color": "#f6f8f6",
+  "theme_color": "#12634f",
   "categories": ["games", "entertainment"],
   "lang": "en",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/screenshot-wide.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
-    },
-    {
-      "src": "/screenshot-narrow.png",
-      "sizes": "640x1136",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
+    {"src":"/favicon.svg", "sizes":"any", "type":"image/svg+xml"},
+    {"src":"/icon-192.png", "sizes":"192x192", "type":"image/png"},
+    {"src":"/icon-512.png", "sizes":"512x512", "type":"image/png"}
   ]
 }

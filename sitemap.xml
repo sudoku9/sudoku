@@ -1,184 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <!-- English (Default) -->
-  <url>
-    <loc>https://99sudoku.com/</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://99sudoku.com/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://99sudoku.com/zh" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://99sudoku.com/de" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://99sudoku.com/it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://99sudoku.com/fr" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://99sudoku.com/tr" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://99sudoku.com/ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://99sudoku.com/" />
-  </url>
-
-  <!-- Chinese -->
-  <url>
-    <loc>https://99sudoku.com/zh</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://99sudoku.com/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://99sudoku.com/zh" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://99sudoku.com/de" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://99sudoku.com/it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://99sudoku.com/fr" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://99sudoku.com/tr" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://99sudoku.com/ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://99sudoku.com/" />
-  </url>
-
-  <!-- German -->
-  <url>
-    <loc>https://99sudoku.com/de</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://99sudoku.com/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://99sudoku.com/zh" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://99sudoku.com/de" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://99sudoku.com/it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://99sudoku.com/fr" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://99sudoku.com/tr" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://99sudoku.com/ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://99sudoku.com/" />
-  </url>
-
-  <!-- Italian -->
-  <url>
-    <loc>https://99sudoku.com/it</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://99sudoku.com/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://99sudoku.com/zh" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://99sudoku.com/de" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://99sudoku.com/it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://99sudoku.com/fr" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://99sudoku.com/tr" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://99sudoku.com/ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://99sudoku.com/" />
-  </url>
-
-  <!-- French -->
-  <url>
-    <loc>https://99sudoku.com/fr</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://99sudoku.com/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://99sudoku.com/zh" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://99sudoku.com/de" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://99sudoku.com/it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://99sudoku.com/fr" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://99sudoku.com/tr" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://99sudoku.com/ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://99sudoku.com/" />
-  </url>
-
-  <!-- Turkish -->
-  <url>
-    <loc>https://99sudoku.com/tr</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://99sudoku.com/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://99sudoku.com/zh" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://99sudoku.com/de" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://99sudoku.com/it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://99sudoku.com/fr" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://99sudoku.com/tr" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://99sudoku.com/ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://99sudoku.com/" />
-  </url>
-
-  <!-- Korean -->
-  <url>
-    <loc>https://99sudoku.com/ko</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://99sudoku.com/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://99sudoku.com/zh" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://99sudoku.com/de" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://99sudoku.com/it" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://99sudoku.com/fr" />
-    <xhtml:link rel="alternate" hreflang="tr" href="https://99sudoku.com/tr" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://99sudoku.com/ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://99sudoku.com/" />
-  </url>
-
-  <!-- 隐私政策 -->
-  <url>
-    <loc>https://www.99sudoku.com/privacy</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <!-- 服务条款 -->
-  <url>
-    <loc>https://www.99sudoku.com/terms</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <!-- 联系我们 -->
-  <url>
-    <loc>https://www.99sudoku.com/contact</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- 不同难度的数独游戏页面 -->
-  <url>
-    <loc>https://www.99sudoku.com/sudoku/easy</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.99sudoku.com/sudoku/medium</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.99sudoku.com/sudoku/hard</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.99sudoku.com/sudoku/expert</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.99sudoku.com/sudoku/master</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.99sudoku.com/sudoku/extreme</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.99sudoku.com/</loc></url>
+  <url><loc>https://www.99sudoku.com/zh/</loc></url>
+  <url><loc>https://www.99sudoku.com/de/</loc></url>
+  <url><loc>https://www.99sudoku.com/it/</loc></url>
+  <url><loc>https://www.99sudoku.com/fr/</loc></url>
+  <url><loc>https://www.99sudoku.com/tr/</loc></url>
+  <url><loc>https://www.99sudoku.com/ko/</loc></url>
+  <url><loc>https://www.99sudoku.com/sudoku/easy/</loc></url>
+  <url><loc>https://www.99sudoku.com/sudoku/medium/</loc></url>
+  <url><loc>https://www.99sudoku.com/sudoku/hard/</loc></url>
+  <url><loc>https://www.99sudoku.com/sudoku/expert/</loc></url>
+  <url><loc>https://www.99sudoku.com/sudoku/master/</loc></url>
+  <url><loc>https://www.99sudoku.com/sudoku/extreme/</loc></url>
+  <url><loc>https://www.99sudoku.com/how-to-play-sudoku/</loc></url>
+  <url><loc>https://www.99sudoku.com/privacy/</loc></url>
+  <url><loc>https://www.99sudoku.com/terms/</loc></url>
+  <url><loc>https://www.99sudoku.com/contact/</loc></url>
+  <url><loc>https://www.99sudoku.com/languages/</loc></url>
 </urlset>
