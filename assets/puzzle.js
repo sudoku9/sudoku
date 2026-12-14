@@ -1,13 +1,20 @@
 (() => {
 'use strict'
-const nc=(u,c,o,r)=>{for(let p=0;p<9;p++)if(u[c][p]===r)return!1;for(let p=0;p<9;p++)if(u[p][o]===r)return!1;const h=c-c%3,m=o-o%3;for(let p=0;p<3;p++)for(let S=0;S<3;S++)if(u[p+h][S+m]===r)return!1;return!0},Dv=()=>{const u=Array(9).fill().map(()=>Array(9).fill(0));for(let c=0;c<9;c+=3)jv(u,c,c);return Ih(u),u},jv=(u,c,o)=>{let r=[1,2,3,4,5,6,7,8,9];Mv(r);let h=0;for(let m=0;m<3;m++)for(let p=0;p<3;p++)u[c+m][o+p]=r[h++]},Mv=u=>{for(let c=u.length-1;c>0;c--){const o=Math.floor(Math.random()*(c+1));[u[c],u[o]]=[u[o],u[c]]}},Ih=u=>{let c=0,o=0,r=!1;for(let h=0;h<9;h++){for(let m=0;m<9;m++)if(u[h][m]===0){c=h,o=m,r=!0;break}if(r)break}if(!r)return!0;for(let h=1;h<=9;h++)if(nc(u,c,o,h)){if(u[c][o]=h,Ih(u))return!0;u[c][o]=0}return!1},wv=(u="easy")=>{const c=Dv(),o=c.map(S=>[...S]),h={easy:40,medium:50,hard:55,expert:60,master:65,extreme:70}[u]||40;let m=0;const p=h*2;for(;m<h&&m<p;){const S=Math.floor(Math.random()*9),y=Math.floor(Math.random()*9);o[S][y]!==0&&(o[S][y]=0,m++)}return{puzzle:o,solution:c}},zh=u=>{for(let c=0;c<9;c++)for(let o=0;o<9;o++)if(u[c][o]===0||!nc(u.map((r,h)=>r.map((m,p)=>h===c&&p===o?0:m)),c,o,u[c][o]))return!1;return!0},Cv=(u,c)=>{const o=[];for(let h=0;h<9;h++)for(let m=0;m<9;m++)u[h][m]===0&&o.push({row:h,col:m});if(o.length===0)return null;const r=o[Math.floor(Math.random()*o.length)];return{row:r.row,col:r.col,value:c[r.row][r.col]}},Nv=(u,c,o,r)=>{const h=[];for(let S=0;S<9;S++)S!==o&&u[c][S]===r&&h.push({row:c,col:S});for(let S=0;S<9;S++)S!==c&&u[S][o]===r&&h.push({row:S,col:o});const m=c-c%3,p=o-o%3;for(let S=0;S<3;S++)for(let y=0;y<3;y++){const g=S+m,T=y+p;(g!==c||T!==o)&&u[g][T]===r&&h.push({row:g,col:T})}return h};
-const generate=wv, isComplete=zh, pickHint=Cv, findConflicts=Nv
 const translations={"en":{"title":"99 Sudoku","subtitle":"Free Online Sudoku Games","newGame":"New Game","difficulty":"Difficulty","easy":"Easy","medium":"Medium","hard":"Hard","expert":"Expert","master":"Master","extreme":"Extreme","time":"Time","mistakes":"Mistakes","hint":"Hint","undo":"Undo","erase":"Erase","notes":"Notes","fullscreen":"Fullscreen","share":"Share","language":"Language","congratulations":"Congratulations!","completionMessage":"You successfully completed this sudoku puzzle!","playAgain":"Play Again","copyLink":"Copy Link"},"zh":{"title":"99数独","subtitle":"免费在线数独游戏","newGame":"新游戏","difficulty":"难度","easy":"简单","medium":"中等","hard":"困难","expert":"专家","master":"大师","extreme":"极限","time":"时间","mistakes":"错误","hint":"提示","undo":"撤销","erase":"擦除","notes":"笔记","fullscreen":"全屏","share":"分享","language":"语言","congratulations":"恭喜完成！","completionMessage":"你成功完成了这个数独谜题！","playAgain":"再来一局","copyLink":"复制链接"},"de":{"title":"99 Sudoku","subtitle":"Kostenlose Online-Sudoku-Spiele","newGame":"Neues Spiel","difficulty":"Schwierigkeit","easy":"Einfach","medium":"Mittel","hard":"Schwer","expert":"Experte","master":"Meister","extreme":"Extrem","time":"Zeit","mistakes":"Fehler","hint":"Hinweis","undo":"Rückgängig","erase":"Löschen","notes":"Notizen","fullscreen":"Vollbild","share":"Teilen","language":"Sprache","congratulations":"Herzlichen Glückwunsch!","completionMessage":"Sie haben dieses Sudoku-Rätsel erfolgreich gelöst!","playAgain":"Nochmal spielen","copyLink":"Link kopieren"},"it":{"title":"99 Sudoku","subtitle":"Giochi Sudoku Online Gratuiti","newGame":"Nuovo Gioco","difficulty":"Difficoltà","easy":"Facile","medium":"Medio","hard":"Difficile","expert":"Esperto","master":"Maestro","extreme":"Estremo","time":"Tempo","mistakes":"Errori","hint":"Suggerimento","undo":"Annulla","erase":"Cancella","notes":"Note","fullscreen":"Schermo Intero","share":"Condividi","language":"Lingua","congratulations":"Congratulazioni!","completionMessage":"Hai completato con successo questo puzzle sudoku!","playAgain":"Gioca Ancora","copyLink":"Copia Link"},"fr":{"title":"99 Sudoku","subtitle":"Jeux de Sudoku en Ligne Gratuits","newGame":"Nouveau Jeu","difficulty":"Difficulté","easy":"Facile","medium":"Moyen","hard":"Difficile","expert":"Expert","master":"Maître","extreme":"Extrême","time":"Temps","mistakes":"Erreurs","hint":"Indice","undo":"Annuler","erase":"Effacer","notes":"Notes","fullscreen":"Plein Écran","share":"Partager","language":"Langue","congratulations":"Félicitations !","completionMessage":"Vous avez réussi à compléter ce puzzle sudoku !","playAgain":"Rejouer","copyLink":"Copier le Lien"},"tr":{"title":"99 Sudoku","subtitle":"Ücretsiz Online Sudoku Oyunları","newGame":"Yeni Oyun","difficulty":"Zorluk","easy":"Kolay","medium":"Orta","hard":"Zor","expert":"Uzman","master":"Usta","extreme":"Aşırı","time":"Zaman","mistakes":"Hatalar","hint":"İpucu","undo":"Geri Al","erase":"Sil","notes":"Notlar","fullscreen":"Tam Ekran","share":"Paylaş","language":"Dil","congratulations":"Tebrikler!","completionMessage":"Bu sudoku bulmacasını başarıyla tamamladınız!","playAgain":"Tekrar Oyna","copyLink":"Bağlantıyı Kopyala"},"ko":{"title":"99 스도쿠","subtitle":"무료 온라인 스도쿠 게임","newGame":"새 게임","difficulty":"난이도","easy":"쉬움","medium":"보통","hard":"어려움","expert":"전문가","master":"마스터","extreme":"극한","time":"시간","mistakes":"실수","hint":"힌트","undo":"되돌리기","erase":"지우기","notes":"메모","fullscreen":"전체화면","share":"공유","language":"언어","congratulations":"축하합니다!","completionMessage":"이 스도쿠 퍼즐을 성공적으로 완성했습니다!","playAgain":"다시 플레이","copyLink":"링크 복사"}}
-const clues={"easy":41,"medium":31,"hard":26,"expert":21,"master":16,"extreme":11}
-// The build wraps this file with the original generator, validator, hint selector and translations.
+const clues={"easy":41,"medium":31,"hard":26,"expert":24,"master":23,"extreme":22}
+// Classic play uses a common seed and storage namespace across language pages.
 const root = document.getElementById('root')
 const lang = document.documentElement.lang
 const t = translations[lang]
+const [daily,practice,streak,best,saved,offline,replace,done]=({
+ en:['Daily','Practice','Streak','Best','Saved on this device','Saving unavailable','Replace the unfinished practice game at this level?','Completed'],
+ zh:['每日挑战','练习','连续天数','最高纪录','已保存在本机','无法保存','替换该难度未完成的练习？','已完成'],
+ de:['Täglich','Üben','Serie','Rekord','Lokal gespeichert','Speichern nicht möglich','Offenes Übungsspiel ersetzen?','Geschafft'],
+ it:['Giornaliero','Pratica','Serie','Record','Salvato sul dispositivo','Salvataggio non disponibile','Sostituire la partita di pratica in corso?','Completato'],
+ fr:['Défi du jour','Exercice','Série','Record','Enregistré ici','Sauvegarde indisponible','Remplacer la partie en cours pour ce niveau ?','Terminé'],
+ tr:['Günlük','Alıştırma','Seri','Rekor','Cihaza kaydedildi','Kayıt kullanılamıyor','Bu seviyedeki alıştırma değiştirilsin mi?','Tamamlandı'],
+ ko:['오늘의 도전','연습','연속 일수','최고 기록','이 기기에 저장됨','저장할 수 없음','이 난이도의 연습 게임을 교체할까요?','완료']
+})[lang]
 const icons = {
   undo:'M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12',
   erase:'m4 16 10-12a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L12 21H8l-4-4Zm5-6 7 7M10 21h12',
@@ -24,10 +31,11 @@ root.innerHTML=`<div class="status">
   <div class="stat">${symbol('mistakes')}<span>${t.mistakes}</span><strong id="mistakes"></strong></div>
   <div class="stat">${symbol('time')}<span>${t.time}</span><strong id="time"></strong></div></div>
   <div class="board" role="group" aria-label="Sudoku 9×9">${'<button class="cell" tabindex="-1"></button>'.repeat(81)}</div>
-  <div class="side"><div class="progress"><span>Sudoku 9×9</span><output id="filled"></output><progress max="81"></progress></div>
-  <div class="pad">${digits.map(n=>`<button data-number="${n}">${n}</button>`).join('')}</div>
+  <div class="side"><div class="classic-modes"><button data-mode="daily">${daily}</button><button data-mode="practice">${practice}</button></div>
+  <div class="classic-info"><span id="classic-date"></span><span id="classic-record"></span><span id="classic-save"></span></div><div class="progress"><span>Sudoku 9×9</span><output id="filled"></output><progress max="81"></progress></div>
+  ${root.dataset.route==='arrow'?'<output id="arrow-readout" aria-live="polite"></output>':''}<div class="pad">${digits.map(n=>`<button data-number="${n}">${n}</button>`).join('')}</div>
   <div class="tools">${['undo','erase','notes','hint'].map(button).join('')}</div>${button('newGame')}</div>
-  <dialog aria-labelledby="won"><h2 id="won">${t.congratulations}</h2><p></p><button class="newGame">${t.playAgain}</button></dialog>`
+  <dialog aria-labelledby="won"><h2 id="won">${t.congratulations}</h2><p></p><button class="newGame">${t.playAgain}</button><a class="results-link" href="/statistics/" lang="en">View statistics</a></dialog>`
 const get=selector=>root.querySelector(selector)
 const cells=[...root.querySelectorAll('.cell')]
 const difficulty=get('select')
@@ -37,20 +45,77 @@ let initial, solution, values, notes, history, selected, notesMode, mistakes, fi
 const row=i=>Math.floor(i/9)
 const col=i=>i%9
 const box=i=>Math.floor(row(i)/3)*3+Math.floor(col(i)/3)
-const matrix=()=>digits.map((_,r)=>values.slice(9*r,9*r+9))
-function timer(){
-  const s=Math.floor((Date.now()-start)/1000)
+const isArrow=root.dataset.route==='arrow',engine=isArrow?ArrowEngine:ClassicEngine
+let arrows
+const prefix=isArrow?'99arrow.v1.':'99classic.v1.',memory=new Map(),day=()=>Math.floor(Date.now()/86400000)
+let level,mode,date,seed,elapsed,canSave=true
+function read(key){
+  if(!canSave)return memory.get(key)
+  try{return JSON.parse(localStorage.getItem(prefix+key))}catch{return memory.get(key)}
+}
+function write(key,value){
+  memory.set(key,JSON.parse(JSON.stringify(value)))
+  if(canSave)try{localStorage.setItem(prefix+key,JSON.stringify(value))}catch{canSave=false}
+}
+function record(win=false){
+  const now=day(),stats=read('record')||{}
+  let run=Number.isSafeInteger(stats.run)&&[now,now-1].includes(stats.last)?stats.run:0
+  if(win&&mode==='daily'&&date===now&&stats.last!==now){
+    stats.run=++run;stats.last=now;stats.best=Math.max(run,Number(stats.best)||0);write('record',stats)
+  }
+  get('#classic-record').textContent=`${streak} ${run} · ${best} ${Number(stats.best)||0}`
+  get('#classic-date').textContent=[mode==='daily'?new Date(date*86400000).toISOString().slice(0,10)+' UTC':'',finished?done:''].filter(Boolean).join(' · ')
+}
+function tick(){
+  const now=Date.now()
+  if(start!==null)elapsed+=Math.max(0,now-start)
+  start=finished||document.hidden?null:now
+  const s=Math.floor(elapsed/1000)
   get('#time').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
 }
+function save(){
+  tick()
+  write(mode+'.'+level,{seed,elapsed,mistakes,values,notes,notesMode,selected,history:history.slice(-100)})
+  get('#classic-save').textContent=canSave?saved:offline
+}
+const number=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max
+function load(nextLevel,nextMode,fresh=false){
+  if(level)save()
+  level=nextLevel;mode=nextMode;date=day();difficulty.value=level
+  let data=fresh?null:read(mode+'.'+level)
+  seed=mode==='daily'?`daily-${date}-${level}`:typeof data?.seed==='string'?data.seed:`practice-${level}-${Date.now()}-${Math.random()}`
+  const game=engine.generate(clues[level],seed)
+  if(isArrow){arrows=game.arrows;engine.draw(get('.board'),arrows)}
+  initial=game.puzzle;solution=game.solution
+  const valid=(a,max)=>Array.isArray(a)&&a.length===81&&a.every(n=>number(n,max))
+  if(data?.seed!==seed||!valid(data.values,9)||!valid(data.notes,1022)||initial.some((n,i)=>n&&data.values[i]!==n))data=null
+  values=data?.values||initial.slice();notes=data?.notes||Array(81).fill(0)
+  selected=number(data?.selected,80)?data.selected:-1;conflicts=[]
+  history=Array.isArray(data?.history)?data.history.filter(m=>m&&number(m.i,80)&&!initial[m.i]&&number(m.value,9)&&number(m.note,1022)):[]
+  mistakes=number(data?.mistakes,1e9)?data.mistakes:0;notesMode=data?.notesMode===true
+  finished=values.every((n,i)=>n===solution[i]);elapsed=number(data?.elapsed,1e12)?data.elapsed:0;start=null
+  if(result.open)result.close()
+  root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+  get('.side .newGame').hidden=mode==='daily'
+  write('last',{level,mode});record();save();renderBoard()
+}
 function newGame(){
-  const game=generate(difficulty.value)
-  initial=game.puzzle.flat(); solution=game.solution.flat(); values=initial.slice()
-  history=[]; notes=Array(81).fill(0); selected=-1; conflicts=[]
-  mistakes=0; finished=false; notesMode=false; start=Date.now()
-  if(result.open) result.close()
-  timer(); renderBoard()
+  if(mode==='practice'&&!finished&&(values.some((v,i)=>v!==initial[i])||notes.some(Boolean))&&!confirm(replace))return
+  load(level,'practice',mode==='practice'||!read('practice.'+level)||practiceComplete())
+}
+function practiceComplete(){
+  const p=read('practice.'+level)
+  if(!p||typeof p.seed!=='string'||!Array.isArray(p.values)||p.values.length!==81||!p.values.every(Boolean))return false
+  const answer=engine.generate(clues[level],p.seed).solution
+  return answer.every((v,i)=>p.values[i]===v)
+}
+function rollover(){
+  if(day()===date)return false
+  if(mode==='daily'){load(level,mode);return true}
+  date=day();record();return false
 }
 function renderBoard(){
+  if(isArrow)engine.feedback(get('.board'),arrows,values,selected)
   const focus=selected<0?initial.indexOf(0):selected
   cells.forEach((cell,i)=>{
     const current=selected===i
@@ -64,7 +129,7 @@ function renderBoard(){
     cell.setAttribute('aria-invalid',String(Boolean(wrong)))
     const marks=digits.filter(n=>notes[i]&(1<<n))
     const content=values[i]|| (marks.length?t.notes+' '+marks.join(', '):'–')
-    cell.setAttribute('aria-label',`R${row(i)+1} C${col(i)+1}, ${content}`)
+    cell.setAttribute('aria-label',`R${row(i)+1} C${col(i)+1}, ${content}`+(cell.dataset.arrow?', '+cell.dataset.arrow:''))
     if(!values[i]&&marks.length)cell.innerHTML=`<span class="marks">${digits.map(n=>`<span>${marks.includes(n)?n:''}</span>`).join('')}</span>`
     else cell.textContent=values[i]||''
   })
@@ -79,7 +144,7 @@ function renderBoard(){
 }
 function selectCell(i){ selected=i; renderBoard(); cells[i].focus({preventScroll:true}) }
 function change(i,n,isHint=false){
-  if(i<0||initial[i]||finished)return
+  if(rollover()||i<0||initial[i]||finished)return
   const pencil=notesMode&&!isHint&&n!==0
   if(pencil&&values[i] || !n&&!values[i]&&!notes[i])return
   history.push({i,value:values[i],note:notes[i]})
@@ -89,33 +154,39 @@ function change(i,n,isHint=false){
     values[i]=values[i]===n?0:n; notes[i]=0
     if(values[i]&&values[i]!==solution[i]){
       mistakes++
-      conflicts=findConflicts(matrix(),row(i),col(i),n).map(pos=>pos.row*9+pos.col)
+      conflicts=values.flatMap((v,j)=>j!==i&&v===n&&(row(j)===row(i)||col(j)===col(i)||box(j)===box(i))?[j]:[])
     }
-    finished=values.every(Boolean)&&isComplete(matrix())
+    finished=values.every((v,j)=>v===solution[j])
   }
-  renderBoard()
+  if(history.length>100)history.shift()
+  if(finished)record(true)
+  renderBoard();save()
   if(finished){
-    timer(); result.querySelector('p').textContent=t[difficulty.value]+' · '+get('#time').textContent
+    if(!window.SudokuResults?.finish({game:isArrow?'arrow':'classic',mode,level,seed,day:date,elapsed,mistakes}))get('#classic-save').textContent=offline
+    result.querySelector('p').textContent=t[level]+' · '+get('#time').textContent+(mode==='daily'?' · '+get('#classic-record').textContent:'')
+    result.querySelector('button').textContent=mode==='daily'?practice:t.playAgain
     result.showModal()
   }
 }
 cells.forEach((cell,i)=>cell.onclick=()=>selectCell(i))
 root.querySelectorAll('[data-number]').forEach(b=>b.onclick=()=>change(selected,Number(b.dataset.number)))
 root.querySelectorAll('.newGame').forEach(b=>b.onclick=newGame)
-get('.notes').onclick=()=>{notesMode=!notesMode;renderBoard()}
+root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(mode!==b.dataset.mode)load(level,b.dataset.mode)})
+get('.notes').onclick=()=>{if(!finished){notesMode=!notesMode;renderBoard();save()}}
 get('.erase').onclick=()=>change(selected,0)
 get('.undo').onclick=()=>{
   const prev=history.pop(); if(!prev)return
-  values[prev.i]=prev.value; notes[prev.i]=prev.note; conflicts=[]; selectCell(prev.i)
+  values[prev.i]=prev.value; notes[prev.i]=prev.note; conflicts=[]; selectCell(prev.i);save()
 }
 get('.hint').onclick=()=>{
-  const target=pickHint(matrix(),digits.map((_,r)=>solution.slice(9*r,9*r+9)))
-  if(target){ selected=target.row*9+target.col; change(selected,target.value,true) }
-  else if(!finished){selected=values.findIndex((v,i)=>v!==solution[i]);renderBoard()}
+  if(finished||rollover())return
+  const blanks=values.flatMap((v,i)=>v?[]:[i])
+  selected=blanks.length?blanks[Math.floor(Math.random()*blanks.length)]:values.findIndex((v,i)=>v!==solution[i])
+  change(selected,solution[selected],true)
 }
 difficulty.onchange=()=>{
   if(root.dataset.route==='level') location.assign(`/sudoku/${difficulty.value}/`)
-  else newGame()
+  else load(difficulty.value,mode)
 }
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||finished||e.target.closest('header,select,dialog,summary'))return
@@ -127,7 +198,11 @@ window.addEventListener('keydown',e=>{
   else if(/^[1-9]$/.test(e.key)) change(selected,Number(e.key))
   else if(['Delete','Backspace'].includes(e.key)){e.preventDefault();change(selected,0)}
 })
-newGame()
-setInterval(()=>{if(!finished)timer()},1000)
+const last=read('last')
+load(root.dataset.route==='level'||!Object.hasOwn(clues,last?.level)?root.dataset.difficulty:last.level,root.dataset.route==='daily'||last?.mode==='daily'||(isArrow&&!last)?'daily':'practice')
+document.addEventListener('visibilitychange',()=>{if(!rollover())save()})
+window.addEventListener('pagehide',()=>{save();start=null})
+window.addEventListener('pageshow',()=>{if(!rollover())tick()})
+setInterval(()=>{if(!document.hidden&&!rollover()&&!finished)tick()},1000)
 
 })()

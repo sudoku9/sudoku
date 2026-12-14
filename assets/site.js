@@ -15,6 +15,7 @@
     colors.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
     close()
   })
+  document.querySelector('#print-chart')?.addEventListener('click',()=>window.print())
   const expand=document.querySelector('#expand')
   if(expand)expand.onclick=async()=>{
     if(document.fullscreenElement){await document.exitFullscreen();return}

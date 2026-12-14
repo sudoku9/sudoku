@@ -2,17 +2,36 @@
 
 > Free browser-based 9×9 Sudoku with six levels. Each row, column and 3×3 box must contain 1 through 9 exactly once.
 
-Difficulty reflects clue count. The generator does not verify uniqueness. Hints and mistakes use the original completed grid.
+Classic and printable Sudoku have unique solutions. Daily classic games reset at midnight UTC. Classic progress and streaks are saved in the browser. Print three puzzles with an optional answer key. Killer Sudoku verifies a unique solution through forced deductions, explains each next move, and stores progress and daily streaks in the browser.
 
 ## Learn and play
 
+- [Daily Sudoku](https://www.99sudoku.com/daily-sudoku/): today’s classic puzzle at six levels, reset at midnight UTC.
+- [Arrow Sudoku](https://www.99sudoku.com/arrow-sudoku/): the digits along each arrow add up to its circle.
+- [Sudoku strategies](https://www.99sudoku.com/sudoku-strategies/): 18 interactive exercises.
+- [Naked Single](https://www.99sudoku.com/sudoku-strategies/naked-single/): Only one digit fits the cell.
+- [Hidden Single](https://www.99sudoku.com/sudoku-strategies/hidden-single/): Only one cell can hold the digit.
+- [Naked Pair](https://www.99sudoku.com/sudoku-strategies/naked-pair/): Two cells reserve the same two digits.
+- [Hidden Pair](https://www.99sudoku.com/sudoku-strategies/hidden-pair/): Two digits share just two possible places.
+- [Pointing Pair](https://www.99sudoku.com/sudoku-strategies/pointing-pair/): A box confines a digit to one line.
+- [X-Wing](https://www.99sudoku.com/sudoku-strategies/x-wing/): Two rows restrict a digit to the same two columns.
 - [Rules and worked examples](https://www.99sudoku.com/how-to-play-sudoku/)
+- [9×9 Sudoku Solver](https://www.99sudoku.com/solver/)
+- [Printable Sudoku puzzles](https://www.99sudoku.com/printable/)
+- [Sudoku checker](https://www.99sudoku.com/sudoku-checker/): duplicate detection only.
+- [Sudoku variants](https://www.99sudoku.com/sudoku/variants/)
+- [Daily Killer Sudoku](https://www.99sudoku.com/killer-sudoku/): classic 9×9 rules plus no-repeat sum cages.
+- [Killer Sudoku tips and the 45 rule](https://www.99sudoku.com/killer-sudoku/tips/)
+- [Cage calculator](https://www.99sudoku.com/killer-sudoku/calculator/)
+- [Killer Sudoku combinations chart](https://www.99sudoku.com/killer-sudoku/cheat-sheet/)
+- [Sumoku-style puzzle](https://www.99sudoku.com/sumoku/): an original 5×5 number and colour puzzle.
+- [What is Sumoku?](https://www.99sudoku.com/guides/what-is-sumoku/): distinguish sum cages and tile games.
 - [Easy Sudoku](https://www.99sudoku.com/sudoku/easy/): 41 starting clues. Find a missing digit.
 - [Medium Sudoku](https://www.99sudoku.com/sudoku/medium/): 31 starting clues. Spot a hidden single.
 - [Hard Sudoku](https://www.99sudoku.com/sudoku/hard/): 26 starting clues. Use a naked pair.
-- [Expert Sudoku](https://www.99sudoku.com/sudoku/expert/): 21 starting clues. Follow a pointing pair.
-- [Master Sudoku](https://www.99sudoku.com/sudoku/master/): 16 starting clues. Look for a hidden pair.
-- [Extreme Sudoku](https://www.99sudoku.com/sudoku/extreme/): 11 starting clues. Trace an X-Wing.
+- [Expert Sudoku](https://www.99sudoku.com/sudoku/expert/): 24 starting clues. Follow a pointing pair.
+- [Master Sudoku](https://www.99sudoku.com/sudoku/master/): 23 starting clues. Look for a hidden pair.
+- [Extreme Sudoku](https://www.99sudoku.com/sudoku/extreme/): 22 starting clues. Trace an X-Wing.
 
 ## Languages
 
